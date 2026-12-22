@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Jetons : clair = ivoire/blanc, sombre = noir profond/anthracite.
+   --gris est foncé d'un cran (#6B6B6B) pour un contraste AA sur ivoire ; --or = champagne lisible en texte. */
+:root {
+  --fond: 248 246 241; --carte: 255 255 255; --doux: 241 238 231; --texte: 17 17 17; --gris: 107 107 107; --ligne: 230 225 214;
+  --champagne: 198 166 107; --or: 128 101 52; --positif: 31 122 86; --negatif: 184 66 66; --analytique: 82 125 170; --inverse: 255 255 255;
+  --s1: #3D7CC0; --s2: #B58A2E; --s3: #9C4A7A; --grille: #ECE8DE; --axe: #6B6B6B; color-scheme: light;
+}
+:root.sombre {
+  --fond: 17 17 17; --carte: 28 28 28; --doux: 38 38 38; --texte: 244 241 234; --gris: 163 160 153; --ligne: 52 50 46;
+  --champagne: 198 166 107; --or: 214 187 134; --positif: 76 183 141; --negatif: 232 125 125; --analytique: 122 164 209; --inverse: 17 17 17;
+  --s1: #4E8FD0; --s2: #B8892C; --s3: #B95A92; --grille: #2F2E2B; --axe: #A3A099; color-scheme: dark;
+}
+body { @apply bg-fond font-sans text-texte antialiased; }
+@layer components {
+  .carte { @apply rounded-xl border border-ligne bg-carte; }
+  .champ { @apply h-10 w-full rounded-lg border border-ligne bg-carte px-3 text-sm text-texte outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/30; }
+  .btn { @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primaire { @apply btn bg-texte text-inverse hover:bg-texte/85; }
+  .btn-or { @apply btn bg-champagne text-noir hover:bg-champagne/85; }
+  .btn-contour { @apply btn border border-ligne bg-carte hover:border-champagne; }
+  .btn-petit { @apply !h-8 !px-3 !text-xs; }
+  .nombre { font-variant-numeric: tabular-nums; }
+  .squelette { @apply animate-pulse rounded-lg bg-doux; }
+}
+:focus-visible { outline: 2px solid rgb(var(--champagne)); outline-offset: 2px; }
+.apparait { animation: apparait .18s ease-out; }
+@keyframes apparait { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
